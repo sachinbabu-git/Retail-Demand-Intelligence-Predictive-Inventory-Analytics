@@ -308,7 +308,9 @@ Open the local URL printed by Streamlit, usually
 
 ## Author
 
-**Sachin**
+**B Sachin**
+B.Tech Computer Science and Engineering, Dr. M.G.R. Educational and Research Institute, Chennai
+GitHub: [sachinbabu-git](https://github.com/sachinbabu-git) | LinkedIn: [sachinnbabu](https://linkedin.com/in/sachinnbabu)
 
 Built as a practical retail analytics and demand-forecasting project
 using real business transaction data.
