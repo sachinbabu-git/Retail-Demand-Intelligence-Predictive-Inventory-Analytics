@@ -147,6 +147,21 @@ Categorical fields are one-hot encoded. The data is split
 chronologically, with earlier dates used for training and later dates
 used for testing.
 
+### Why a chronological split (avoiding data leakage)
+
+Demand data is time-ordered, so a random train/test split would leak
+the future into training: the model could learn from sales that happen
+*after* the days it is tested on, inflating its score. Instead, the
+split is chronological — earlier dates train the model, later dates
+test it — which mirrors how forecasting works in practice: predict
+tomorrow using only what is known today.
+
+The lag and rolling-mean features follow the same rule. For any given
+day, the one-day lag, seven-day lag, and seven-day rolling mean are
+computed only from earlier days, never including the day being
+predicted. This keeps the reported MAE/RMSE an honest estimate of
+real forecasting performance rather than an artefact of leakage.
+
 ### Models compared
 
 1.  Linear Regression
@@ -308,9 +323,7 @@ Open the local URL printed by Streamlit, usually
 
 ## Author
 
-**B Sachin**
-B.Tech Computer Science and Engineering, Dr. M.G.R. Educational and Research Institute, Chennai
-GitHub: [sachinbabu-git](https://github.com/sachinbabu-git) | LinkedIn: [sachinnbabu](https://linkedin.com/in/sachinnbabu)
+**Sachin**
 
 Built as a practical retail analytics and demand-forecasting project
 using real business transaction data.
