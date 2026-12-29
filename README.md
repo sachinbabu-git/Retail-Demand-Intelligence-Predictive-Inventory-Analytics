@@ -13,6 +13,14 @@ replenishment estimates through an interactive Streamlit dashboard.
 > replenishment suggestions are estimates, not live inventory or
 > procurement instructions.
 
+## Results Preview
+
+![Daily revenue trend, March–August 2026](data/processed/daily_revenue.png)
+
+![Actual vs predicted demand](data/processed/actual_vs_predicted.png)
+
+![Model performance comparison](data/processed/model_performance.png)
+
 ## Key Features
 
 -   **Sales data preparation:** inspect, validate, clean, and transform
