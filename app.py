@@ -52,6 +52,27 @@ def load_model():
     return joblib.load(DATA_DIR / "best_demand_model.pkl")
 
 
+REQUIRED_FILES = [
+    "cleaned_sales.csv",
+    "model_comparison.csv",
+    "model_predictions.csv",
+    "feature_coefficients.csv",
+    "best_demand_model.pkl",
+]
+
+missing_files = [name for name in REQUIRED_FILES if not (DATA_DIR / name).exists()]
+
+if missing_files:
+    st.error("Dashboard data not found. This repo does not include the original sales dataset.")
+    st.markdown(
+        "Missing files in `data/processed/`: "
+        + ", ".join(f"`{name}`" for name in missing_files)
+        + "\n\nPlace your POS export in `data/raw/`, then run the pipeline in order: "
+        "`clean_data.py`, `prepare_model_data.py`, `train_models.py`, "
+        "then restart the dashboard with `streamlit run app.py`."
+    )
+    st.stop()
+
 sales = load_sales()
 comparison = load_comparison()
 predictions = load_predictions()
